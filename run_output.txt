@@ -1,0 +1,80 @@
+scikit-learn 1.9.1, seed 42
+Development rows: 133, test rows: 45
+
+Depth experiment (development folds)
+    max_depth  train_f1  cv_f1  cv_std   gap
+           1     0.526  0.502   0.040 0.024
+           3     0.998  0.913   0.053 0.085
+           5     1.000  0.905   0.054 0.095
+unrestricted     1.000  0.905   0.054 0.095
+
+Grid results
+  param_max_depth  param_min_samples_leaf  mean_train_score  mean_test_score  std_test_score
+               1                       5             0.526            0.502           0.040
+               1                       3             0.526            0.502           0.040
+               1                       1             0.526            0.502           0.040
+               3                       5             0.968            0.912           0.016
+               3                       3             0.984            0.912           0.035
+               3                       1             0.998            0.913           0.053
+               5                       5             0.968            0.912           0.016
+               5                       3             0.984            0.912           0.035
+               5                       1             1.000            0.905           0.054
+
+Selected: {'max_depth': 3, 'min_samples_leaf': 1}
+|--- color_intensity <= 3.82
+|   |--- ash <= 3.00
+|   |   |--- od280/od315_of_diluted_wines <= 3.73
+|   |   |   |--- class: 1
+|   |   |--- od280/od315_of_diluted_wines >  3.73
+|   |   |   |--- class: 0
+|   |--- ash >  3.00
+|   |   |--- class: 0
+|--- color_intensity >  3.82
+|   |--- flavanoids <= 1.58
+|   |   |--- alcalinity_of_ash <= 17.65
+|   |   |   |--- class: 1
+|   |   |--- alcalinity_of_ash >  17.65
+|   |   |   |--- class: 2
+|   |--- flavanoids >  1.58
+|   |   |--- proline <= 724.50
+|   |   |   |--- class: 1
+|   |   |--- proline >  724.50
+|   |   |   |--- class: 0
+
+Confusion matrix
+               pred_class_0  pred_class_1  pred_class_2
+true_class_0            14             1             0
+true_class_1             0            18             0
+true_class_2             0             1            11
+
+              precision    recall  f1-score   support
+
+     class_0      1.000     0.933     0.966        15
+     class_1      0.900     1.000     0.947        18
+     class_2      1.000     0.917     0.957        12
+
+    accuracy                          0.956        45
+   macro avg      0.967     0.950     0.956        45
+weighted avg      0.960     0.956     0.956        45
+
+Test macro F1: 0.956
+
+Misclassified test rows
+test row 28: true class_0, predicted class_1, {'color_intensity': 3.7, 'ash': 2.1, 'od280/od315_of_diluted_wines': 2.69, 'flavanoids': 2.64, 'alcalinity_of_ash': 15.5, 'proline': 1020.0}
+test row 38: true class_2, predicted class_1, {'color_intensity': 5.45, 'ash': 2.25, 'od280/od315_of_diluted_wines': 1.51, 'flavanoids': 0.58, 'alcalinity_of_ash': 17.5, 'proline': 650.0}
+
+class_1 by hand: precision 18/20=0.900, recall 18/18=1.000
+
+Regression example: MAE 1.500, RMSE 1.732, R2 0.789
+
+Test report
+ case_id                     input               expected            actual result
+     T1                  test set one prediction per row             (45,)   PASS
+     T2               predictions  labels within {0,1,2}         [0, 1, 2]   PASS
+     T3          confusion matrix             total = 45                45   PASS
+     T4 class_1 manual vs sklearn      match within 1e-9       0.900/1.000   PASS
+     T5        4 regression pairs              MAE = 1.5               1.5   PASS
+     T6        perfect regression                MAE = 0               0.0   PASS
+     T7     single row (boundary)           1 prediction              (1,)   PASS
+     T8               empty input             ValueError ValueError raised   PASS
+     T9 12 features instead of 13             ValueError ValueError raised   PASS

@@ -1,0 +1,10 @@
+case_id,input,expected,actual,result
+T1,test set,one prediction per row,"(45,)",PASS
+T2,predictions,"labels within {0,1,2}","[0, 1, 2]",PASS
+T3,confusion matrix,total = 45,45,PASS
+T4,class_1 manual vs sklearn,match within 1e-9,0.900/1.000,PASS
+T5,4 regression pairs,MAE = 1.5,1.5,PASS
+T6,perfect regression,MAE = 0,0.0,PASS
+T7,single row (boundary),1 prediction,"(1,)",PASS
+T8,empty input,ValueError,ValueError raised,PASS
+T9,12 features instead of 13,ValueError,ValueError raised,PASS
